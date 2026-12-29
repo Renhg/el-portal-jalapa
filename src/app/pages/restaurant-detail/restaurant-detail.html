@@ -1,3 +1,5 @@
+
+
 <section class="restaurant-detail-page">
   <div class="page-container">
 
@@ -54,7 +56,7 @@
           <span class="section-label">CATÁLOGO</span>
           <h2>Productos de esta tienda</h2>
           <p>
-            Explora los productos disponibles y agrega lo que necesitas al carrito.
+            Explora las categorías y agrega lo que necesitas al carrito.
           </p>
         </div>
 
@@ -62,9 +64,43 @@
           <p>Esta tienda todavía no tiene productos disponibles.</p>
         } @else {
 
+          <!-- NAVEGACIÓN DE CATEGORÍAS -->
+
+          <div class="categories-wrapper">
+
+            <nav class="categories-tabs" aria-label="Categorías de productos">
+
+              <button
+                type="button"
+                class="category-tab"
+                [class.active]="selectedCategory === 'Todos'"
+                [attr.aria-pressed]="selectedCategory === 'Todos'"
+                (click)="selectCategory('Todos')"
+              >
+                Todos
+              </button>
+
+              @for (category of categories; track category) {
+                <button
+                  type="button"
+                  class="category-tab"
+                  [class.active]="selectedCategory === category"
+                  [attr.aria-pressed]="selectedCategory === category"
+                  (click)="selectCategory(category)"
+                >
+                  {{ category }}
+                </button>
+              }
+
+            </nav>
+
+          </div>
+
+          <!-- PRODUCTOS FILTRADOS -->
+
           <div class="products-grid">
 
-            @for (product of products; track product.id) {
+            @for (product of filteredProducts; track product.id) {
 
               <article class="product-card">
 
@@ -104,6 +140,8 @@
 
               </article>
 
+            } @empty {
+              <p>No hay productos en esta categoría.</p>
             }
 
           </div>

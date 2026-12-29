@@ -21,6 +21,9 @@ export class RestaurantDetail implements OnInit {
   restaurant: Restaurant | undefined;
   products: Product[] = [];
 
+  categories: string[] = [];
+  selectedCategory = 'Todos';
+
   loading = true;
   error = '';
 
@@ -57,6 +60,15 @@ export class RestaurantDetail implements OnInit {
         this.productService.getProductsByRestaurant(id).subscribe({
           next: (products) => {
             this.products = products;
+
+            this.categories = [
+              ...new Set(
+                products.map(product =>
+                  product.category?.trim() || 'General'
+                )
+              )
+            ];
+
             this.loading = false;
             this.cdr.markForCheck();
           },
@@ -75,6 +87,21 @@ export class RestaurantDetail implements OnInit {
         this.cdr.markForCheck();
       }
     });
+  }
+
+  get filteredProducts(): Product[] {
+    if (this.selectedCategory === 'Todos') {
+      return this.products;
+    }
+
+    return this.products.filter(product =>
+      (product.category?.trim() || 'General') === this.selectedCategory
+    );
+  }
+
+  selectCategory(category: string): void {
+    this.selectedCategory = category;
+    this.cdr.markForCheck();
   }
 
   addToCart(product: Product): void {

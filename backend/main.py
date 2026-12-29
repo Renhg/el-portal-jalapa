@@ -101,9 +101,15 @@ FRONTEND_URL = os.getenv(
     "http://localhost:4200"
 )
 
+ALLOWED_ORIGINS = list({
+    FRONTEND_URL.rstrip("/"),
+    "http://localhost:4200",
+    "https://el-portal-jalapa.pages.dev",
+})
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_URL],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
