@@ -35,24 +35,250 @@
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
 }
 
-.restaurant-cover-image {
+/* TARJETA GIRATORIA DE TIENDA */
+.restaurant-cover-image.flip-card {
   height: 280px;
+  position: relative;
+  perspective: 1200px;
+  overflow: visible;
+  background: transparent;
+  border-radius: 16px;
+  font-size: initial;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 16px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* FOTOGRAFÍA */
+.flip-card-front {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: #102642;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background: #ffe5e5;
-  border-radius: 16px;
-  font-size: 100px;
+  font: inherit;
 }
 
-.restaurant-cover-image img {
+.flip-card-front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
+.flip-hint {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 9px 14px;
+  border-radius: 30px;
+  color: white;
+  background: rgba(16, 38, 66, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s;
+}
+
+.flip-card-front:hover .flip-hint {
+  background: #28652f;
+}
+
+/* EFECTOS INTERACTIVOS DE LA FOTOGRAFÍA */
+.flip-card-front {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.flip-card-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 45%,
+    rgba(16, 38, 66, 0.18)
+  );
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.flip-card-front:hover {
+  box-shadow: 0 12px 28px rgba(16, 38, 66, 0.25);
+}
+
+.flip-card-front img {
+  transition: transform 0.5s ease;
+}
+
+.flip-card-front:hover img {
+  transform: scale(1.045);
+}
+
+.flip-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  letter-spacing: 0.2px;
+  backdrop-filter: blur(6px);
+}
+
+.flip-hint-icon {
+  display: inline-block;
+  font-size: 18px;
+  animation: qrHintRotate 3s ease-in-out infinite;
+}
+
+@keyframes qrHintRotate {
+  0%, 75%, 100% {
+    transform: rotate(0deg);
+  }
+
+  85% {
+    transform: rotate(180deg);
+  }
+}
+
+/* MEJOR PRESENTACIÓN DEL QR */
+.qr-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: #526174;
+}
+
+.qr-image {
+  box-shadow: 0 3px 12px rgba(16, 38, 66, 0.12);
+}
+
+/* ACCESIBILIDAD: REDUCIR ANIMACIONES */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner,
+  .flip-card-front,
+  .flip-card-front img,
+  .flip-hint-icon {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (hover: none) {
+  .flip-card-front:hover {
+    box-shadow: none;
+  }
+
+  .flip-card-front:hover img {
+    transform: none;
+  }
+}
+
+/* REVERSO CON QR */
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: #f7f5ed;
+  border: 2px solid #102642;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #102642;
+}
+
+.qr-title {
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.qr-subtitle {
+  font-size: 11px;
+  text-align: center;
+  color: #526174;
+}
+
+.qr-image {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  background: #f7f5ed;
+  border-radius: 8px;
+}
+
+.qr-error {
+  color: #b42318;
+  font-size: 12px;
+  text-align: center;
+}
+
+.qr-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.qr-download {
+  border: none;
+  border-radius: 20px;
+  padding: 7px 16px;
+  background: #28652f;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qr-download:hover:not(:disabled) {
+  background: #1d4d24;
+}
+
+.qr-download:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qr-back {
+  border: none;
+  background: transparent;
+  color: #102642;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.qr-back:hover {
+  color: #28652f;
+}
 .restaurant-cover-info {
   display: flex;
   flex-direction: column;
@@ -117,7 +343,58 @@
   line-height: 1.6;
 }
 
+/* BUSCADOR DE PRODUCTOS */
+.product-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 0 22px;
+}
 
+.product-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 48px;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  background: #fff;
+  color: #222;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-search input:focus {
+  border-color: #102642;
+  box-shadow: 0 0 0 3px rgba(16, 38, 66, 0.10);
+}
+
+.search-icon {
+  position: absolute;
+  left: 17px;
+  color: #777;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+.clear-search {
+  position: absolute;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #eee;
+  color: #444;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.clear-search:hover {
+  background: #ddd;
+}
 /* NAVEGACIÓN DE CATEGORÍAS */
 
 .categories-wrapper {

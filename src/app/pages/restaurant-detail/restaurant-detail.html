@@ -18,16 +18,69 @@
       </a>
 
       <div class="restaurant-cover">
+        <div
+          class="restaurant-cover-image flip-card"
+          [class.flipped]="isQrFlipped"
+        >
+          <div class="flip-card-inner">
 
-        <div class="restaurant-cover-image">
-          @if (restaurant.imageUrl) {
-            <img
-              [src]="restaurant.imageUrl"
-              [alt]="'Fotografía de ' + restaurant.name"
+            <!-- FRENTE: fotografía de la tienda -->
+            <button
+              type="button"
+              class="flip-card-front"
+              (click)="toggleQrCard()"
+              [attr.aria-label]="'Mostrar código QR de ' + restaurant.name"
             >
-          } @else {
-            <span>{{ restaurant.image }}</span>
-          }
+              @if (restaurant.imageUrl) {
+                <img
+                  [src]="restaurant.imageUrl"
+                  [alt]="'Fotografía de ' + restaurant.name"
+                >
+              } @else {
+                <span>{{ restaurant.image }}</span>
+              }
+                <span class="flip-hint">
+                <span class="flip-hint-icon">↻</span>
+                  Descubre nuestro QR
+                </span>
+            </button>
+
+            <!-- REVERSO: código QR -->
+            <div class="flip-card-back">
+              <span class="qr-title">{{ restaurant.name }}</span>
+              <span class="qr-subtitle">Escanea y visita nuestra tienda</span>
+
+              @if (qrCodeDataUrl) {
+                <img
+                  class="qr-image"
+                  [src]="qrCodeDataUrl"
+                  [alt]="'Código QR de ' + restaurant.name"
+                >
+              } @else if (qrError) {
+                <p class="qr-error">{{ qrError }}</p>
+              }
+
+              <div class="qr-actions">
+                <button
+                  type="button"
+                  class="qr-download"
+                  (click)="downloadQr()"
+                  [disabled]="!qrCodeDataUrl"
+                >
+                  ↓ Descargar QR
+                </button>
+
+                <button
+                 type="button"
+                 class="qr-back"
+                (click)="toggleQrCard()"
+                >
+                  Volver a la fotografía
+                </button>
+              </div>
+            </div>
+
+          </div>
         </div>
 
         <div class="restaurant-cover-info">
@@ -63,6 +116,30 @@
         @if (products.length === 0) {
           <p>Esta tienda todavía no tiene productos disponibles.</p>
         } @else {
+
+          <!-- BUSCADOR DE PRODUCTOS -->
+
+          <div class="product-search">
+            <span class="search-icon">⌕</span>
+
+          <input
+              type="search"
+              placeholder="Buscar productos por nombre, categoría o precio..."
+              [value]="searchTerm"
+              (input)="onSearchChange($any($event.target).value)"
+              aria-label="Buscar productos"
+           >
+           @if (searchTerm) {
+            <button
+              type="button"
+              class="clear-search"
+              aria-label="Limpiar búsqueda"
+              (click)="onSearchChange('')"
+            >
+             ×
+            </button>
+          }
+          </div>
 
           <!-- NAVEGACIÓN DE CATEGORÍAS -->
 
@@ -141,7 +218,12 @@
               </article>
 
             } @empty {
-              <p>No hay productos en esta categoría.</p>
+                <p class="no-products">
+                  {{ searchTerm
+                    ? 'No encontramos productos que coincidan con tu búsqueda.'
+                    : 'No hay productos en esta categoría.'
+                  }}
+                </p>
             }
 
           </div>
